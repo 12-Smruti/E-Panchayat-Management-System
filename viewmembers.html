@@ -1,0 +1,93 @@
+{% extends "head/base.html" %}
+{% block content %}
+<!-- banner -->
+<div class="w3ls-banner text-center">
+    <div class="container">
+        <h2 class="wthree-title">time to go digital</h2>
+        <h3 class="wthree-subtitle">making a better world</h3>
+    </div>
+</div>
+<!-- //banner -->
+<!-- breadcrumbs -->
+<div class="w3layouts-breadcrumbs text-center">
+    <div class="container">
+        <span class="agile-breadcrumbs"><a href="login">Logut</a> > <span>View Members</span></span>
+    </div>
+</div>
+<!-- //breadcrumbs -->
+<div class="container">
+    <!--team -->
+    <div class="w3ls-section team agileits-w3layouts" id="team">
+        <h4 class="w3ls-inner-title">Member Master</h4>
+        <div class="table-responsive">
+            <table class="table table-agile-info">
+                <thead>
+                <tr>
+                    <th>Photo</th>
+                    <th>Name</th>
+                    <th>Mobile</th>
+                    <th>Email</th>
+                    <th>Designation</th>
+                </tr>
+                </thead>
+                <tbody>
+                {% for member in members %}
+                <tr>
+                    <td><img src="media/members/{{ member.mobile }}.jpg" width="100px" height="100px"/></td>
+                    <td>{{ member.name }}</td>
+                    <td>{{ member.mobile }}</td>
+                    <td>{{ member.email }}</td>
+                    <td>{{ member.designation }}</td>
+                    <td>
+                        <form method="post">
+                            {%csrf_token%}
+                            <input type="hidden" name="mobile" value="{{member.mobile}}">
+                            <button class="btn btn-danger" type="submit">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+            <div>
+                <div class="pagination">
+                    {% if members.has_previous %}
+                    <a class="pagination-action" href="?page=1">
+                        <i class="fa fa-angle-double-left" aria-hidden="true"></i>
+                    </a>
+                    <a class="pagination-action"
+                       href="?page={{ members.previous_page_number }}">
+                        <i class="fa fa-angle-left" aria-hidden="true"></i>
+                    </a>
+                    {% endif %}
+
+                    {% for num in members.paginator.page_range %}
+
+                    {% if members.number == num %}
+                    <span class="pagination-number pagination-current">{{ num }}</span>
+                    {% elif num > members.number|add:'-3' and num < members.number|add:'3' %}
+                    <a class="pagination-number" href="?page={{ num }}">{{ num }}</a>
+                    {% endif %}
+
+                    {% endfor %}
+
+                    {% if members.has_next %}
+                    <a class="pagination-action"
+                       href="?page={{ members.next_page_number }}">
+                        <i class="fa fa-angle-right" aria-hidden="true"></i>
+                    </a>
+                    <a class="pagination-action"
+                       href="?page={{ members.paginator.num_pages }}">
+                        <i class="fa fa-angle-double-right" aria-hidden="true"></i>
+                    </a>
+                    {% endif %}
+
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- //team-->
+</div>
+{% endblock %}

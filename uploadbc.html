@@ -1,0 +1,102 @@
+{% extends "member/base.html" %}
+{% block content %}
+<!-- banner -->
+<div class="w3ls-banner text-center">
+    <div class="container">
+        <h2 class="wthree-title">time to go digital</h2>
+        <h3 class="wthree-subtitle">making a better world</h3>
+    </div>
+</div>
+<!-- //banner -->
+<!-- breadcrumbs -->
+<div class="w3layouts-breadcrumbs text-center">
+    <div class="container">
+        <span class="agile-breadcrumbs"><a href="login">Logout</a> > <span>Birth Certificate</span></span>
+    </div>
+</div>
+<!-- //breadcrumbs -->
+<div class="container">
+    <!--team -->
+    <div class="w3ls-section team agileits-w3layouts" id="team">
+        <h4 class="w3ls-inner-title">Birth Certificate Master</h4>
+        <div class="table-responsive">
+            <table class="table table-agile-info">
+                <thead>
+                <tr>
+                    <th>Application ID</th>
+                    <th>Full Name</th>
+                    <th>Mother Name</th>
+                    <th>Father Name</th>
+                    <th>Birth Date</th>
+                    <th>Birth Place</th>
+                    <th>Gender</th>
+                    <th>Address</th>
+                    <th>Upload</th>
+                </tr>
+                </thead>
+                <tbody>
+                {% for bc in bcs %}
+                <tr>
+                    <td>{{ bc.id }}</td>
+                    <td>{{ bc.bname }}</td>
+                    <td>{{ bc.mname }}</td>
+                    <td>{{ bc.fname }}</td>
+                    <td>{{ bc.bdate }}</td>
+                    <td>{{ bc.bplace }}</td>
+                    <td>{{ bc.bgender }}</td>
+                    <td>{{ bc.address }}</td>
+                    <td>
+                        <form method="post" enctype="multipart/form-data">
+                            {%csrf_token%}
+                            <input type="hidden" name="id" value="{{bc.id}}">
+                            <input type="file" name="bcpdf" required>
+                            <br>
+                            <button class="btn btn-primary" type="submit">Upload</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+            <div>
+                <div class="pagination">
+                    {% if bcs.has_previous %}
+                    <a class="pagination-action" href="?page=1">
+                        <i class="fa fa-angle-double-left" aria-hidden="true"></i>
+                    </a>
+                    <a class="pagination-action"
+                       href="?page={{ bcs.previous_page_number }}">
+                        <i class="fa fa-angle-left" aria-hidden="true"></i>
+                    </a>
+                    {% endif %}
+
+                    {% for num in bcs.paginator.page_range %}
+
+                    {% if bcs.number == num %}
+                    <span class="pagination-number pagination-current">{{ num }}</span>
+                    {% elif num > bcs.number|add:'-3' and num < bcs.number|add:'3' %}
+                    <a class="pagination-number" href="?page={{ num }}">{{ num }}</a>
+                    {% endif %}
+
+                    {% endfor %}
+
+                    {% if bcs.has_next %}
+                    <a class="pagination-action"
+                       href="?page={{ bcs.next_page_number }}">
+                        <i class="fa fa-angle-right" aria-hidden="true"></i>
+                    </a>
+                    <a class="pagination-action"
+                       href="?page={{ bcs.paginator.num_pages }}">
+                        <i class="fa fa-angle-double-right" aria-hidden="true"></i>
+                    </a>
+                    {% endif %}
+
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- //team-->
+</div>
+{% endblock %}

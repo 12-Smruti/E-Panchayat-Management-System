@@ -1,0 +1,48 @@
+{% extends "villager/base.html" %}
+{% block content %}
+<!-- banner -->
+<div class="w3ls-banner text-center">
+    <div class="container">
+        <h2 class="wthree-title">time to go digital</h2>
+        <h3 class="wthree-subtitle">making a better world</h3>
+    </div>
+</div>
+<!-- //banner -->
+<!-- breadcrumbs -->
+<div class="w3layouts-breadcrumbs text-center">
+    <div class="container">
+        <span class="agile-breadcrumbs"><a href="login">Logout</a> > <span>Change Password</span></span>
+    </div>
+</div>
+<!-- //breadcrumbs -->
+
+<div class="w3l-main-contact">
+    <div class="container">
+        <div class="agileinfo-contact-main-address">
+            <h4 class="w3ls-inner-title">Change Password</h4>
+            <p>we aim to provide our villagers with best possible services. In case you have any suggestion / feedback,
+                we would be delightful to assist you at the earliest.</p>
+            <form method="post" class="agile_form">
+                {%csrf_token%}
+                <div class="agileits-main-right">
+                    <h5>Fill in your details</h5>
+                    <div class="w3ls-text sec-left">
+                        <label class="contact-form-w3ls">Old Password<span>*</span></label>
+                        <input placeholder=" " name="oldpassword" type="password" required="">
+                    </div>
+                    <div class="w3ls-text sec-right">
+                        <label class="contact-form-w3ls">New Password<span>*</span></label>
+                        <input placeholder=" " name="newpassword" type="password" required="">
+                    </div>
+                    <div class="clearfix"></div>
+                    <br>
+                    <input type="submit" value="Update">
+                    <p><span>*</span>marked fields are mandatory</p>
+                    <p class="text-info">{{message}}</p>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div class="clearfix"></div>
+</div>
+{% endblock %}

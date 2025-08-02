@@ -1,0 +1,68 @@
+{% extends "villager/base.html" %}
+{% block content %}
+<!-- banner -->
+<div class="w3ls-banner text-center">
+    <div class="container">
+        <h2 class="wthree-title">time to go digital</h2>
+        <h3 class="wthree-subtitle">making a better world</h3>
+    </div>
+</div>
+<!-- //banner -->
+<!-- breadcrumbs -->
+<div class="w3layouts-breadcrumbs text-center">
+    <div class="container">
+        <span class="agile-breadcrumbs"><a href="login">Logout</a> > <span>Death Certificate</span></span>
+    </div>
+</div>
+<!-- //breadcrumbs -->
+
+<div class="w3l-main-contact">
+    <div class="container">
+        <div class="agileinfo-contact-main-address">
+            <h4 class="w3ls-inner-title">Death Certificate Application Form</h4>
+            <p>we aim to provide our villagers with best possible services. In case you have any suggestion / feedback,
+                we would be delightful to assist you at the earliest.</p>
+            <div class="agileits-main-right">
+                <h5>Fill in your details</h5>
+                <form method="post" class="agile_form">
+                    {%csrf_token%}
+                    <div class="w3ls-text sec-left">
+                        <label class="contact-form-w3ls">Full Name<span>*</span></label>
+                        <input placeholder=" " name="dname" type="text" required="">
+                    </div>
+                    <div class="clearfix"></div>
+                    <div class="w3ls-text sec-left">
+                        <label class="contact-form-w3ls">Age<span>*</span></label>
+                        <input placeholder=" " name="dage" type="text" pattern="[0-9]{1,3}" required="">
+                    </div>
+                    <div class="w3ls-text sec-right">
+                        <label class="contact-form-w3ls">Gender<span>*</span></label><br>
+                        <input placeholder=" " name="dgender" type="radio" value="Male" checked required="">
+                        Male
+                        <input placeholder=" " name="dgender" type="radio" value="Female" required="">
+                        Female
+                        <input placeholder=" " name="dgender" type="radio" value="Other" required="">
+                        Other
+                    </div>
+                    <div class="clearfix"></div>
+                    <div class="w3ls-text sec-left">
+                        <label class="contact-form-w3ls">Death Date<span>*</span></label>
+                        <input placeholder=" " name="ddate" type="date" id="bdate" required="">
+                    </div>
+                    <div class="w3ls-text sec-right">
+                        <label class="contact-form-w3ls">Death Place<span>*</span></label>
+                        <input placeholder=" " name="dplace" type="text" required="">
+                    </div>
+                    <div class="clearfix"></div>
+                    <label class="contact-form-w3ls">Cause of Death<span>*</span></label>
+                    <textarea class="w3l_summary" name="dcause" required=""></textarea>
+                    <input type="submit" value="Submit">
+                    <p><span>*</span>marked fields are mandatory</p>
+                    <p class="text-info">{{message}}</p>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="clearfix"></div>
+</div>
+{% endblock %}

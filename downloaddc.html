@@ -1,0 +1,94 @@
+{% extends "member/base.html" %}
+{% block content %}
+<!-- banner -->
+<div class="w3ls-banner text-center">
+    <div class="container">
+        <h2 class="wthree-title">time to go digital</h2>
+        <h3 class="wthree-subtitle">making a better world</h3>
+    </div>
+</div>
+<!-- //banner -->
+<!-- breadcrumbs -->
+<div class="w3layouts-breadcrumbs text-center">
+    <div class="container">
+        <span class="agile-breadcrumbs"><a href="login">Logout</a> > <span>Death Certificate</span></span>
+    </div>
+</div>
+<!-- //breadcrumbs -->
+<div class="container">
+    <!--team -->
+    <div class="w3ls-section team agileits-w3layouts" id="team">
+        <h4 class="w3ls-inner-title">Death Certificate Master</h4>
+        <div class="table-responsive">
+            <table class="table table-agile-info">
+                <thead>
+                <tr>
+                    <th>Application ID</th>
+                    <th>Full Name</th>
+                    <th>Age</th>
+                    <th>Cause</th>
+                    <th>Death Date</th>
+                    <th>Death Place</th>
+                    <th>Gender</th>
+                    <th>Address</th>
+                    <th>Download</th>
+                </tr>
+                </thead>
+                <tbody>
+                {% for dc in dcs %}
+                <tr>
+                    <td>{{ dc.id }}</td>
+                    <td>{{ dc.dname }}</td>
+                    <td>{{ dc.dage }}</td>
+                    <td>{{ dc.dcause }}</td>
+                    <td>{{ dc.ddate }}</td>
+                    <td>{{ dc.dplace }}</td>
+                    <td>{{ dc.dgender }}</td>
+                    <td>{{ dc.address }}</td>
+                    <td><a href="/media/dc/{{ dc.id }}.pdf" download="">Download</a></td>
+                </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+            <div>
+                <div class="pagination">
+                    {% if dcs.has_previous %}
+                    <a class="pagination-action" href="?page=1">
+                        <i class="fa fa-angle-double-left" aria-hidden="true"></i>
+                    </a>
+                    <a class="pagination-action"
+                       href="?page={{ dcs.previous_page_number }}">
+                        <i class="fa fa-angle-left" aria-hidden="true"></i>
+                    </a>
+                    {% endif %}
+
+                    {% for num in dcs.paginator.page_range %}
+
+                    {% if dcs.number == num %}
+                    <span class="pagination-number pagination-current">{{ num }}</span>
+                    {% elif num > dcs.number|add:'-3' and num < dcs.number|add:'3' %}
+                    <a class="pagination-number" href="?page={{ num }}">{{ num }}</a>
+                    {% endif %}
+
+                    {% endfor %}
+
+                    {% if dcs.has_next %}
+                    <a class="pagination-action"
+                       href="?page={{ dcs.next_page_number }}">
+                        <i class="fa fa-angle-right" aria-hidden="true"></i>
+                    </a>
+                    <a class="pagination-action"
+                       href="?page={{ dcs.paginator.num_pages }}">
+                        <i class="fa fa-angle-double-right" aria-hidden="true"></i>
+                    </a>
+                    {% endif %}
+
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- //team-->
+</div>
+{% endblock %}

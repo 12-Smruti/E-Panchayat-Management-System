@@ -1,0 +1,94 @@
+{% extends "member/base.html" %}
+{% block content %}
+<!-- banner -->
+<div class="w3ls-banner text-center">
+    <div class="container">
+        <h2 class="wthree-title">time to go digital</h2>
+        <h3 class="wthree-subtitle">making a better world</h3>
+    </div>
+</div>
+<!-- //banner -->
+<!-- breadcrumbs -->
+<div class="w3layouts-breadcrumbs text-center">
+    <div class="container">
+        <span class="agile-breadcrumbs"><a href="logout">Logout</a> > <span>View Complaints</span></span>
+    </div>
+</div>
+<!-- //breadcrumbs -->
+<div class="container">
+    <!--team -->
+    <div class="w3ls-section team agileits-w3layouts" id="team">
+        <h4 class="w3ls-inner-title">Complaint Master</h4>
+        <div class="table-responsive">
+            <table class="table table-agile-info">
+                <thead>
+                <tr>
+                    <th>Villager Name</th>
+                    <th>Villager Mobile</th>
+                    <th>Villager Address</th>
+                    <th>Complaint</th>
+                    <th>Feedback</th>
+                </tr>
+                </thead>
+                <tbody>
+                {% for complaint in complaints %}
+                <tr>
+                    <td>{{ complaint.name }}</td>
+                    <td>{{ complaint.mobile }}</td>
+                    <td>{{ complaint.address }}</td>
+                    <td>{{ complaint.complaints }}</td>
+                    <td>
+                        <form method="post">
+                            {%csrf_token%}
+                            <input type="hidden" name="id" value="{{complaint.id}}">
+                            <textarea name="feedback" rows="3" cols="50" placeholder="Write feedback here" required>{{ complaint.feedback }}</textarea>
+                            <br>
+                            <button class="btn btn-primary" type="submit">Update</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+            <div>
+                <div class="pagination">
+                    {% if complaints.has_previous %}
+                    <a class="pagination-action" href="?page=1">
+                        <i class="fa fa-angle-double-left" aria-hidden="true"></i>
+                    </a>
+                    <a class="pagination-action"
+                       href="?page={{ complaints.previous_page_number }}">
+                        <i class="fa fa-angle-left" aria-hidden="true"></i>
+                    </a>
+                    {% endif %}
+
+                    {% for num in complaints.paginator.page_range %}
+
+                    {% if complaints.number == num %}
+                    <span class="pagination-number pagination-current">{{ num }}</span>
+                    {% elif num > complaints.number|add:'-3' and num < complaints.number|add:'3' %}
+                    <a class="pagination-number" href="?page={{ num }}">{{ num }}</a>
+                    {% endif %}
+
+                    {% endfor %}
+
+                    {% if complaints.has_next %}
+                    <a class="pagination-action"
+                       href="?page={{ complaints.next_page_number }}">
+                        <i class="fa fa-angle-right" aria-hidden="true"></i>
+                    </a>
+                    <a class="pagination-action"
+                       href="?page={{ complaints.paginator.num_pages }}">
+                        <i class="fa fa-angle-double-right" aria-hidden="true"></i>
+                    </a>
+                    {% endif %}
+
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- //team-->
+</div>
+{% endblock %}

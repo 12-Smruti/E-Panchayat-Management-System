@@ -1,0 +1,147 @@
+{% extends "app/base.html" %}
+{% block content %}
+<!-- banner -->
+<div class="banner-silder">
+    <div id="JiSlider" class="jislider">
+        <ul>
+
+            <li>
+                <div class="w3layouts-banner-top">
+
+                    <div class="container">
+                        <div class="agileits-banner-info">
+
+                            <h3>Welcome to E-Panchayat</h3>
+                            <p>We Aim To Provide Our Villagers With Best Possible Services.</p>
+
+                        </div>
+                    </div>
+                </div>
+            </li>
+            <li>
+                <div class="w3layouts-banner-top w3layouts-banner-top1">
+                    <div class="container">
+                        <div class="agileits-banner-info">
+
+                            <h3>Time to go Digital</h3>
+                            <p>We Aim To Provide Our Villagers With Best Possible Services.</p>
+
+                        </div>
+                    </div>
+                </div>
+            </li>
+            <li>
+                <div class="w3layouts-banner-top w3layouts-banner-top2">
+                    <div class="container">
+                        <div class="agileits-banner-info">
+                            <h3>Enjoy free services</h3>
+                            <p>We Aim To Provide Our Villagers With Best Possible Services.</p>
+                        </div>
+
+                    </div>
+                </div>
+            </li>
+            <li>
+                <div class="w3layouts-banner-top w3layouts-banner-top3">
+                    <div class="container">
+                        <div class="agileits-banner-info">
+                            <h3>Exclusive Digital services</h3>
+                            <p>We Aim To Provide Our Villagers With Best Possible Services.</p>
+
+                        </div>
+
+                    </div>
+                </div>
+            </li>
+
+        </ul>
+    </div>
+</div>
+<!-- //banner -->
+<!-- //banner -->
+<div class="container">
+    <!-- services section -->
+    <div class="w3ls-section w3_agileits-services" id="services">
+        <h2 class="agileits-title">welcome to E-Panchayat</h2>
+        <h4 class="wthree">we aim to provide our villagers with best possible services. In case you have any suggestion
+            / feedback, we would be delightful to assist you at the earliest.</p>
+            <div class="agileinfo-about-main">
+                <div class="col-md-8 demo">
+                    <div id="verticalTab">
+                        <ul class="resp-tabs-list">
+                            <li>
+                                <div class="tab1">
+                                    <h3>vision</h3>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="tab1">
+                                    <h3>mission</h3>
+                                </div>
+                            </li>
+                        </ul>
+                        <div class="resp-tabs-container">
+                            <div class="tabs-right1">
+                                <h6>Our Vision</h6>
+                                <p>The project addresses all aspects of Gram Panchayat services with capacity to inform,
+                                    interact and transact business on internet.</p>
+                                <div class="button">
+                                    <a href="committee">Get More<span class="glyphicon glyphicon-arrow-right"
+                                                                      aria-hidden="true"></span></a>
+                                </div>
+                            </div>
+                            <div class="tabs-right1">
+                                <h6>Our Mission</h6>
+                                <p>The Commissioner Panchayat Raj and Rural Employment, Maharashtra ( PR&RD Department)
+                                    with a
+                                    view to enhance delivery of Information & Services and transform rural citizen has
+                                    initiated e-Panchayat Villager Portal.</p>
+                                <div class="button">
+                                    <a href="committee">Get More<span class="glyphicon glyphicon-arrow-right"
+                                                                      aria-hidden="true"></span></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="height: 30px; clear: both"></div>
+                </div>
+                <div class="col-md-4 w3ls-about-right">
+                    <img src="/static/images/home.png" class="img-responsive" alt=""/>
+                </div>
+                <div class="clearfix"></div>
+            </div>
+    </div>
+    <script src="/static/js/easy-responsive-tabs.js"></script>
+    <script>
+			$(document).ready(function () {
+				$('#horizontalTab').easyResponsiveTabs({
+					type: 'default', //Types: default, vertical, accordion
+					width: 'auto', //auto or any width like 600px
+					fit: true, // 100% fit in a container
+					closed: 'accordion', // Start closed if in accordion view
+					activate: function (event) { // Callback function if tab is switched
+						var $tab = $(this);
+						var $info = $('#tabInfo');
+						var $name = $('span', $info);
+						$name.text($tab.text());
+						$info.show();
+					}
+				});
+				$('#verticalTab').easyResponsiveTabs({
+					type: 'vertical',
+					width: 'auto',
+					fit: true
+				});
+			});
+
+
+
+
+
+
+
+    </script>
+    <!-- //agents section -->
+</div>
+<!-- footer -->
+{% endblock %}

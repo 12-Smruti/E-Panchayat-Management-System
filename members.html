@@ -1,0 +1,44 @@
+{% extends "app/base.html" %}
+{% block content %}
+<!-- banner -->
+    <div class="w3ls-banner text-center">
+        <div class="container">
+            <h2 class="wthree-title">time to go digital</h2>
+            <h3 class="wthree-subtitle">making a better world</h3>
+        </div>
+    </div>
+    <!-- //banner -->
+    <!-- breadcrumbs -->
+    <div class="w3layouts-breadcrumbs text-center">
+        <div class="container">
+            <span class="agile-breadcrumbs"><a href="/">Home</a> > <span>Members</span></span>
+        </div>
+    </div>
+    <!-- //breadcrumbs -->
+<div class="container">
+    <!--team -->
+    <div class="w3ls-section team agileits-w3layouts" id="team">
+        <h4 class="w3ls-inner-title">List of Members</h4>
+        <p>we aim to provide our villagers with best possible services. In case you have any suggestion / feedback,
+                we would be delightful to assist you at the earliest.</p><hr>
+        <div class="team-w3ls">
+            {% for member in members %}
+            <div class="col-md-6 col-sm-6 col-xs-6 team-grid w3_agileits">
+                <img class="col-md-3 img-w3l t1-wthree img-responsive" src="media/members/{{ member.mobile }}.jpg" alt="">
+                <div class="col-md-9 team-w3ls-txt">
+                    <h5>{{ member.name }}</h5>
+                    <i>- {{ member.designation }}</i><hr>
+                    <i class="fa fa-mobile" style="font-size: 25px;"> </i>
+                    <a href="tel:{{ member.mobile }}">{{ member.mobile }}</a>&nbsp;
+                    <i class="fa fa-envelope" style="font-size: 21px;"> </i>
+                    <a href="mailto:{{ member.email }}">{{ member.email }}</a>
+                </div>
+                <div class="clearfix"></div>
+            </div>
+             {% endfor %}
+            <div class="clearfix"></div>
+        </div>
+    </div>
+    <!-- //team-->
+</div>
+{% endblock %}
